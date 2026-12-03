@@ -35,23 +35,18 @@ def train(model, train_loader, val_loader, optimizer, device, num_epochs,
             
             if global_step % eval_freq == 0:
                 train_loss, val_loss = evaluate_model(model, train_loader, val_loader, device, eval_iter)
-                
-                
-            train_losses.append(train_loss)
-            val_losses.append(val_loss)
-            
-            track_tokens_seen.append(tokens_seen)
-            
-            print(f"Ep {epoch+1} (Step {global_step:06d}): "
+                train_losses.append(train_loss)
+                val_losses.append(val_loss)
+                track_tokens_seen.append(tokens_seen)
+                print(f"Ep {epoch+1} (Step {global_step:06d}): "
                       f"Train loss {train_loss:.3f}, Val loss {val_loss:.3f}")
-            
-            
-            
-            generate_and_print_sample(
+
+        # one sample per epoch
+        generate_and_print_sample(
             model, tokenizer, device, start_context
         )
 
-        return train_losses, val_losses, track_tokens_seen
+    return train_losses, val_losses, track_tokens_seen
             
 
 
